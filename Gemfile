@@ -51,4 +51,5 @@ group :development, :test do
   gem "phonelib"
   gem "bcrypt"
   gem 'jwt'
+  gem "pundit"
 end
