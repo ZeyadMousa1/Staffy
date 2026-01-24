@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_063729) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_24_003334) do
   create_table "companies", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -35,7 +35,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_063729) do
     t.boolean "admin"
     t.bigint "company_id", null: false
     t.datetime "created_at", null: false
-    t.bigint "device_tokens_id", null: false
     t.string "email"
     t.string "name"
     t.string "password_digest"
@@ -43,9 +42,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_063729) do
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_users_on_company_id"
-    t.index ["device_tokens_id"], name: "index_users_on_device_tokens_id"
+  end
+
+  create_table "vacations", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "end_date"
+    t.date "start_date"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_vacations_on_user_id"
   end
 
   add_foreign_key "device_tokens", "users"
   add_foreign_key "users", "companies"
+  add_foreign_key "vacations", "users"
 end

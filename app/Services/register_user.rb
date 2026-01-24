@@ -10,9 +10,9 @@ class RegisterUser
       create_company if @company_params.present?
       create_user
       @user.device_tokens.find_or_create_by!(device_id: @device_id)
-      token = JwtCreator.new(user: @user, device_id: @device_id).call
+      @token = JwtCreator.new(user: @user, device_id: @device_id).call
     end
-    [@user, token]
+    [@user, @token]
   end
 
   private
@@ -23,7 +23,7 @@ class RegisterUser
   def create_user
     @user = User.new(@user_params)
     @user.admin = true if @company.present?
-    @user.activated
+    @user.activate
     @user.activated_at = Time.current
     @user.activated_sent_at = Time.current
     @user.save!

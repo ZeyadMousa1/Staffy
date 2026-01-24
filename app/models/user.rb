@@ -5,9 +5,11 @@ class User < ApplicationRecord
 
   has_secure_password
 
-  has_many :device_tokens, dependent: :destroy
   belongs_to :company, optional: true
   accepts_nested_attributes_for :company
+
+  has_many :device_tokens, dependent: :destroy
+  has_many :vacations, dependent: :destroy
 
   before_validation :normalize_phone_number
   before_create ->{generate_token(:activation)}

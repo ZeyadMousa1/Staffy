@@ -52,4 +52,5 @@ group :development, :test do
   gem "bcrypt"
   gem 'jwt'
   gem "pundit"
+  gem "active_model_serializers"
 end
